@@ -1,0 +1,30 @@
+<div class="container">
+  <div class="card">
+    <h1>Connexion</h1>
+
+    <!-- Affiche l'erreur si elle existe -->
+    <div class="error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <!-- [(ngModel)] = relie l'input à la variable email du component -->
+      <input type="email" [(ngModel)]="email" placeholder="votre@email.com" />
+    </div>
+
+    <div class="form-group">
+      <label>Mot de passe</label>
+      <input type="password" [(ngModel)]="password" placeholder="••••••••" />
+    </div>
+
+    <!-- (click) = appelle onLogin() quand on clique -->
+    <!-- [disabled] = désactive le bouton si isLoading est true -->
+    <button (click)="onLogin()" [disabled]="isLoading">
+      {{ isLoading ? 'Connexion...' : 'Se connecter' }}
+    </button>
+
+    <!-- routerLink = navigation Angular sans rechargement de page -->
+    <p>Pas encore de compte ? <a routerLink="/register">S'inscrire</a></p>
+  </div>
+</div>
